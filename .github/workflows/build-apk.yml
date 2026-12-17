@@ -30,6 +30,39 @@ jobs:
         working-directory: android-app
         run: npx cap add android
 
+      - name: Extract logo and set icons
+        working-directory: android-app
+        run: |
+          python3 - << 'EOF'
+          import re, base64, os
+          from PIL import Image
+          from io import BytesIO
+
+          html = open('www/index.html').read()
+          m = re.search(r'const __LOGO__ = "(data:image/png;base64,[^"]+)"', html)
+          if not m:
+              raise Exception("No se encontró el logo")
+          data = m.group(1).split(',', 1)[1]
+          img = Image.open(BytesIO(base64.b64decode(data))).convert('RGBA')
+
+          sizes = {
+              'mipmap-mdpi': 48,
+              'mipmap-hdpi': 72,
+              'mipmap-xhdpi': 96,
+              'mipmap-xxhdpi': 144,
+              'mipmap-xxxhdpi': 192
+          }
+
+          base = 'android/app/src/main/res'
+          for folder, size in sizes.items():
+              path = os.path.join(base, folder)
+              os.makedirs(path, exist_ok=True)
+              resized = img.resize((size, size), Image.LANCZOS)
+              resized.save(os.path.join(path, 'ic_launcher.png'))
+              resized.save(os.path.join(path, 'ic_launcher_round.png'))
+              print(f'Icono {size}x{size} creado en {folder}')
+          EOF
+
       - name: Sync
         working-directory: android-app
         run: npx cap sync android
