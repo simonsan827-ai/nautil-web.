@@ -22,6 +22,9 @@ jobs:
           distribution: 'temurin'
           java-version: '17'
 
+      - name: Install Python tools
+        run: pip install Pillow
+
       - name: Install dependencies
         working-directory: android-app
         run: npm install
