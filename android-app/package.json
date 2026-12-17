@@ -1,0 +1,14 @@
+{
+  "name": "nautil",
+  "version": "1.0.0",
+  "description": "NAUTIL - Asistente de IA",
+  "main": "index.js",
+  "scripts": {
+    "build": "echo ready"
+  },
+  "dependencies": {
+    "@capacitor/android": "^6.2.0",
+    "@capacitor/core": "^6.2.0",
+    "@capacitor/cli": "^6.2.0"
+  }
+}
